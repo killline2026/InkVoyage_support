@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InkVoyage Support and Reader Subscription Terms</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f2f5;
+      --bg-deep: #efe3ea;
+      --card: rgba(255, 255, 255, 0.82);
+      --card-strong: rgba(255, 255, 255, 0.92);
+      --text: #2b1d29;
+      --muted: #715b6f;
+      --line: rgba(122, 83, 114, 0.18);
+      --accent: #9a4d82;
+      --accent-deep: #6e2f5c;
+      --accent-soft: #f4dfe9;
+      --glow: rgba(154, 77, 130, 0.14);
+      --warn-bg: #fff4ec;
+      --warn-text: #9a4d34;
+      --shadow: 0 24px 60px rgba(85, 41, 72, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font: 16px/1.72 Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at top right, rgba(244, 223, 233, 0.9) 0%, rgba(244, 223, 233, 0) 34%),
+        linear-gradient(180deg, #fff9fc 0%, var(--bg) 42%, var(--bg-deep) 100%);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      border-radius: 999px;
+      filter: blur(10px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      top: 64px;
+      left: -88px;
+      width: 240px;
+      height: 240px;
+      background: rgba(214, 173, 195, 0.22);
+    }
+
+    body::after {
+      right: -80px;
+      bottom: 48px;
+      width: 280px;
+      height: 280px;
+      background: rgba(196, 157, 180, 0.22);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 246, 250, 0.78) 55%, rgba(245, 226, 236, 0.88) 100%);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -28px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #341e30;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 14px 0 0;
+      font-size: 18px;
+      color: #5d495a;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 77, 130, 0.14);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--muted);
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      grid-column: span 12;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 16px 40px var(--glow);
+    }
+
+    .panel.feature {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 250, 252, 0.82) 100%);
+      border-color: rgba(154, 77, 130, 0.16);
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.18;
+      color: #352131;
+    }
+
+    .panel p,
+    .panel li {
+      color: #5e4a5c;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .support-list,
+    .faq-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .support-list li,
+    .faq-list li {
+      margin: 8px 0;
+    }
+
+    .contact-box {
+      display: grid;
+      gap: 12px;
+      padding: 16px 18px;
+      border: 1px solid rgba(154, 77, 130, 0.14);
+      border-radius: 18px;
+      background: var(--card-strong);
+    }
+
+    .contact-link {
+      font-size: 18px;
+      color: var(--accent-deep);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(196, 108, 77, 0.14);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .two-up {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(154, 77, 130, 0.12);
+    }
+
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #3b2435;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: #f7ebf1;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.94em;
+      color: #7a355f;
+    }
+
+    a {
+      color: var(--accent-deep);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 8px 4px 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (min-width: 860px) {
+      .panel.span-7 { grid-column: span 7; }
+      .panel.span-5 { grid-column: span 5; }
+      .panel.span-6 { grid-column: span 6; }
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding: 16px 14px 42px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+        border-radius: 22px;
+      }
+
+      .panel {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .two-up {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">InkVoyage Reader Care</span>
+      <h1>InkVoyage Support and Subscription Terms</h1>
+      <p class="hero-copy">
+        InkVoyage is a story-first reading app built for readers who love emotionally charged romance,
+        billionaire tension, revenge arcs, forbidden attraction, and immersive serial fiction. This page
+        explains how to get support, how subscriptions work, and what to expect from our reader services.
+      </p>
+      <div class="hero-meta">
+        <span class="pill">Last updated: March 25, 2026</span>
+        <span class="pill">Support for reading, purchases, and account recovery</span>
+        <span class="pill">For iPhone and iPad readers</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel feature span-7">
+        <h2>What We Can Help With</h2>
+        <p>
+          If you are using InkVoyage and run into a reading or purchase issue, contact us with the details.
+          We can usually help with these areas first:
+        </p>
+        <ul class="support-list">
+          <li>App installation, launch issues, crashes, or unexpected loading behavior</li>
+          <li>Reader issues such as chapter unlock state, reading progress, bookshelf display, or last-viewed sync behavior</li>
+          <li>Content loading problems, including cover display, local resource preparation, and chapter access errors</li>
+          <li>Subscription purchase, auto-renewal questions, restore purchases, and entitlement refresh issues</li>
+          <li>General questions about account status, available reading access, and subscription terms</li>
+        </ul>
+        <div class="note">
+          For faster troubleshooting, include your device model, iOS version, app version, and a short description
+          of what you expected to happen versus what actually happened.
+        </div>
+      </article>
+
+      <article class="panel span-5">
+        <h2>Contact Support</h2>
+        <div class="contact-box">
+          <div class="meta">Support email</div>
+          <a class="contact-link" href="mailto:killline2026@gmail.com">killline2026@gmail.com</a>
+          <div class="meta">Typical response target: within 3-5 business days</div>
+        </div>
+        <p>
+          When possible, attach a screenshot and mention the book title or feature involved. That helps us
+          narrow down reading-path issues much faster.
+        </p>
+      </article>
+
+      <article class="panel span-6">
+        <h2>Subscription Products</h2>
+        <p>
+          InkVoyage offers auto-renewable subscriptions through Apple In-App Purchase. Available plan names,
+          durations, regional pricing, and promotional offers are shown in the app and on the App Store purchase sheet.
+        </p>
+        <div class="two-up">
+          <div class="mini-card">
+            <h3>Reader Access</h3>
+            <p>
+              Subscription features may include expanded reading access, premium unlock benefits, or other
+              in-app entitlements described on the purchase screen.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h3>Regional Pricing</h3>
+            <p>
+              Prices, taxes, currency display, and limited-time offers may vary by storefront and Apple region.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel span-6">
+        <h2>Auto-Renewal, Billing, and Cancellation</h2>
+        <ul class="support-list">
+          <li>Payment is charged to your Apple ID account when the purchase is confirmed.</li>
+          <li>Your subscription renews automatically unless auto-renew is turned off at least 24 hours before the end of the current billing period.</li>
+          <li>Your Apple ID account may be charged for renewal within 24 hours before the current period ends.</li>
+          <li>You can manage or cancel your subscription in iOS under <code>Settings &gt; Apple ID &gt; Subscriptions</code>.</li>
+        </ul>
+      </article>
+
+      <article class="panel span-6">
+        <h2>Restore Purchases and Reader Access</h2>
+        <p>
+          If you already purchased a subscription with the same Apple ID, use the in-app
+          <strong>Restore Purchases</strong> option. Restoration depends on Apple's entitlement records and may require
+          a working network connection and an active Apple ID session.
+        </p>
+        <p>
+          If access still does not refresh correctly after restoring, contact support and tell us which subscription
+          screen or reader state you are seeing.
+        </p>
+      </article>
+
+      <article class="panel span-6">
+        <h2>Refunds and Purchase Disputes</h2>
+        <p>
+          Apple handles payment processing and refund decisions for App Store purchases. If you need a refund,
+          submit the request directly through Apple:
+          <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.
+        </p>
+        <p>
+          We cannot issue App Store refunds directly, but we can help you confirm what product was purchased
+          and whether access was restored correctly in the app.
+        </p>
+      </article>
+
+      <article class="panel span-6">
+        <h2>Service Availability</h2>
+        <ul class="support-list">
+          <li>Some reader functions depend on device storage, Apple purchase services, and normal iOS permissions.</li>
+          <li>We may update, rebalance, suspend, or remove app features to maintain product quality, security, or platform compliance.</li>
+          <li>We are not responsible for failures caused by unsupported operating systems, Apple service outages, or device settings outside the app.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>Reader FAQ</h2>
+        <ul class="faq-list">
+          <li><strong>My chapter progress looks wrong.</strong> Contact support and include the book title, the chapter you expected to resume from, and a screenshot if possible.</li>
+          <li><strong>I subscribed but access did not update.</strong> Use Restore Purchases first, then contact us if the reader still does not refresh.</li>
+          <li><strong>A story or cover is not loading.</strong> Include the affected book title and whether the problem happens on Wi-Fi, mobile network, or both.</li>
+          <li><strong>I want to cancel my subscription.</strong> Manage cancellation through your Apple subscription settings on iPhone or iPad.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>Privacy, Terms, and Legal Framework</h2>
+        <p>
+          Your use of InkVoyage is also governed by our
+          <a href="../privacy/">Privacy Policy</a>.
+        </p>
+        <p>
+          InkVoyage uses Apple's Standard End User License Agreement (EULA):
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">
+            https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+          </a>
+        </p>
+        <p>
+          To the maximum extent permitted by applicable law, InkVoyage is provided on an "as is" and "as available" basis,
+          without guarantees of uninterrupted or error-free operation.
+        </p>
+        <p>
+          We may update this support and subscription page over time. Continued use of InkVoyage after updates means
+          you accept the revised terms posted here.
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      InkVoyage technical support page. For help with reading access, purchases, and reader issues, contact
+      <a href="mailto:killline2026@gmail.com">killline2026@gmail.com</a>.
+    </footer>
+  </main>
+</body>
+</html>
